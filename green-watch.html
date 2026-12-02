@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Watch – Forest and Habitat Project</title>
+  <style>
+    :root{--bg:#0b1812;--surface:#12271d;--surface2:#173126;--line:#274635;--text:#eef1e8;--muted:#a3b8a9;--gold:#d8b96b;--gold2:#f0d89a;--green:#2e9d4f;--amber:#e0a21b;--red:#d1432f}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+    h1,h2,h3,.logo{font-family:Fraunces,Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+    header{position:sticky;top:0;z-index:20;background:rgba(11,24,18,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 7%}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .logo{font-size:23px;font-weight:600;color:var(--gold2)}
+    nav{display:flex;gap:6px;flex-wrap:wrap}
+    nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:20px}
+    nav a:hover{color:var(--text);background:var(--surface2)}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    .hero{background:radial-gradient(900px 400px at 85% 0,#1d4a35 0,transparent 70%),var(--bg);padding:72px 7% 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+    .hero h1{margin:0 0 16px;font-size:clamp(34px,5.6vw,60px);line-height:1.08;font-weight:600}
+    .hero p{max-width:540px;color:var(--muted);font-size:17px}
+    .hero img{width:100%;height:340px;object-fit:cover;border-radius:18px;border:1px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+    .button{display:inline-block;margin:14px 10px 0 0;padding:12px 22px;background:var(--gold);color:#1b2616;text-decoration:none;border-radius:30px;font-weight:600}
+    .button:hover{background:var(--gold2)}
+    .button.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+    main{width:min(1080px,90%);margin:auto}
+    section{padding:56px 0;border-top:1px solid var(--line)}
+    h2{color:var(--text);margin:0 0 12px;font-size:clamp(26px,3.6vw,36px);font-weight:600}
+    h3{margin:0 0 8px;font-size:19px;color:var(--gold2);font-weight:600}
+    .intro{max-width:700px;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+    .card p{margin:0;color:var(--muted)}
+    .card a{color:var(--gold2)}
+    .photo-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+    .photo-row img{width:100%;height:200px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+    .form-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:720px}
+    label{display:block;margin:16px 0 6px;font-weight:600;font-size:14px}
+    input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--text)}
+    input::placeholder,textarea::placeholder{color:#6f867a}
+    textarea{min-height:90px;resize:vertical}
+    button{margin-top:14px;padding:11px 20px;border:0;border-radius:30px;background:var(--gold);color:#1b2616;font:inherit;font-weight:600;cursor:pointer}
+    button:hover{background:var(--gold2)}
+    button.ghost{background:transparent;color:var(--text);border:1px solid var(--line);padding:8px 16px;font-size:14px;font-weight:500}
+    button.ghost:hover{background:var(--surface2)}
+    #message{color:var(--gold2);margin-top:12px}
+    .note{font-size:13px;color:#7f968a}
+    footer{padding:28px 7%;text-align:center;background:#07110c;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 6px}
+    .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;border-top:4px solid}
+    .stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.1}
+    .stat span{color:var(--muted);font-size:14px}
+    .search{margin-top:14px}
+    .legend,.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+    .legend{color:var(--muted);font-size:14px;gap:16px}
+    .filters button,.chip{margin:0;padding:8px 16px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:30px;font-size:14px;font-weight:500}
+    .filters button.on,.chip.on{background:var(--gold);color:#1b2616;border-color:var(--gold)}
+    .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+    .map-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px;align-items:start}
+    .map-box{background:radial-gradient(circle at 50% 40%,#16352a,var(--surface));border:1px solid var(--line);border-radius:16px;padding:12px}
+    #indiaMap{width:100%;height:auto;display:block}
+    #indiaMap .land{fill:#1c3b2c;stroke:#4f8467;stroke-width:1.5}
+    #indiaMap .dot{stroke:var(--bg);stroke-width:2;cursor:pointer}
+    #indiaMap .dot.sel{stroke:#fff;stroke-width:3}
+    #detail{border-left:6px solid var(--green);min-height:130px}
+    .badge{display:inline-block;padding:2px 12px;border-radius:14px;color:#fff;font-size:13px;margin-bottom:10px}
+    #detail .ghost{margin-top:12px}
+    .loc-list{display:grid;gap:6px;margin-top:14px;max-height:290px;overflow:auto}
+    .loc-list button{margin:0;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;font-weight:400}
+    .loc-list button:hover{background:var(--surface2)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{font-size:15px;padding:10px 16px}
+    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+    .toolbar[hidden]{display:none}
+    .toolbar span{color:var(--muted);flex:1;font-size:14px}
+    .toolbar button{margin:0}
+    .obs small{color:#7f968a}
+    .obs button{margin-top:10px}
+    .meter{height:10px;border-radius:6px;background:var(--surface2);overflow:hidden;margin:18px 0 8px;max-width:620px}
+    #meterBar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .3s}
+    .check{display:flex;gap:12px;align-items:center;margin:8px 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;max-width:620px;font-weight:400;cursor:pointer}
+    .check input{width:20px;height:20px;accent-color:var(--gold);margin:0}
+    @media (max-width:760px){.hero,.photo-row,.map-wrap,.cards{grid-template-columns:1fr}.hero{padding:44px 7%}.hero img{height:240px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:28px}}
+    .species{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+    .ph{height:230px;border-radius:10px;overflow:hidden;margin-bottom:14px;background:linear-gradient(135deg,#1f4a37,#12271d)}
+    .ph img{width:100%;height:100%;object-fit:cover;display:block}
+    .species .card p{margin-bottom:12px}
+    #quizBox .card{max-width:640px}
+    .opts{display:grid;gap:8px;margin-top:14px}
+    .opt{margin:0;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:400}
+    .opt:hover{background:var(--surface2)}
+    .opt.right{background:#1d5a36;border-color:var(--green)}
+    .opt.wrong{background:#5a2a22;border-color:var(--red)}
+    #quizFb{margin-top:12px;color:var(--gold2);min-height:24px}
+    @media (max-width:760px){.species{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="logo">🌿 Green Watch</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#problems">Problems</a>
+        <a href="#monitoring">Monitoring</a>
+        <a href="#map">India Map</a>
+        <a href="#species">Wildlife</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#report">Report</a>
+        <a href="#help">What we can do</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Let's take care of our forests</h1>
+      <p>Forests give animals a place to live and help keep our environment healthy. This student project explains how we can notice changes in forest areas and spread awareness about protecting them.</p>
+      <a class="button" href="#map">Open wildlife map</a><a class="button alt" href="#report">Report an issue</a>
+    </div>
+    <img fetchpriority="high" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=720&q=60" alt="Green forest with tall trees">
+  </div>
+
+  <main>
+    <section id="about">
+      <h2>About this project</h2>
+      <p class="intro">The aim of Green Watch is to understand deforestation and its effect on wildlife habitats. The website brings together basic information, examples of monitoring methods and a small form where visitors can record an environmental observation for this demonstration.</p>
+    </section>
+
+    <section id="problems">
+      <h2>What happens when forests are damaged?</h2>
+      <p class="intro">When trees are removed or a forest is divided into smaller areas, animals may lose food, shelter and safe paths to move from one place to another.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Loss of habitat</h3>
+          <p>Birds, insects and animals may lose the places where they find food, build nests and raise their young.</p>
+        </div>
+        <div class="card">
+          <h3>Soil and water problems</h3>
+          <p>Without enough trees, soil can wash away more easily and nearby water sources may be affected.</p>
+        </div>
+        <div class="card">
+          <h3>Climate impact</h3>
+          <p>Forests store carbon and influence local conditions. Losing them can add to environmental problems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="monitoring">
+      <h2>How can we monitor a forest?</h2>
+      <p class="intro">Forest monitoring means checking an area over time and looking for changes. Students can learn about these methods without entering unsafe or restricted forest areas.</p>
+      <div class="photo-row">
+        <div class="card">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=520&q=60" alt="View of a forest canopy">
+          <h3>Satellite images</h3>
+          <p>Images taken on different dates can help researchers notice changes in tree cover. They must check image dates, clouds and seasons before drawing conclusions.</p>
+        </div>
+        <div class="card">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=520&q=60" alt="Natural forest landscape">
+          <h3>Field observations</h3>
+          <p>Trained forest staff and researchers can record tree health, wildlife signs and damage while following safety rules.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Useful websites for learning</h3>
+        <p><a href="https://www.globalforestwatch.org/map/" target="_blank" rel="noopener">Global Forest Watch – forest change maps</a></p>
+        <p><a href="https://www.fsi.nic.in/" target="_blank" rel="noopener">Forest Survey of India – forest reports</a></p>
+        <p><a href="https://firms.modaps.eosdis.nasa.gov/map/" target="_blank" rel="noopener">NASA FIRMS – satellite fire information</a></p>
+      </div>
+    </section>
+
+    <section id="map">
+      <h2>Wildlife health map of India</h2>
+      <p class="intro">Tap a coloured dot to see how wildlife is doing in that area. Colours show the overall condition of animals and their habitat.</p>
+      <div class="stats" id="stats"></div>
+      <input class="search" id="search" type="search" placeholder="Search by area, state or animal (e.g. tiger, Assam)" aria-label="Search wildlife areas">
+      <div class="legend">
+        <span><i class="sw" style="background:#2e9d4f"></i>Healthy</span>
+        <span><i class="sw" style="background:#e0a21b"></i>Needs watching</span>
+        <span><i class="sw" style="background:#d1432f"></i>In danger</span>
+      </div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">All</button>
+        <button data-f="good">Healthy</button>
+        <button data-f="watch">Needs watching</button>
+        <button data-f="bad">In danger</button>
+      </div>
+      <div class="map-wrap">
+        <div class="map-box"><svg id="indiaMap" viewBox="0 0 520 540" role="img" aria-label="Map of India with wildlife areas"></svg></div>
+        <div>
+          <div class="card" id="detail"><h3>Tap an area</h3><p>Choose a dot on the map or a name from the list.</p></div>
+          <div class="loc-list" id="locList"></div>
+        </div>
+      </div>
+      <p class="note">Simple schematic map. Conditions are general, student-level summaries from public reports (for example Forest Survey of India and park authorities), not live data. Check official sources for current facts.</p>
+    </section>
+
+    <section id="species">
+      <h2>Meet the wildlife</h2>
+      <p class="intro">Real photos from Indian forests. Tap a button to see on the map where these animals live.</p>
+      <div class="species">
+        <div class="card"><div class="ph"><img src="https://unsplash.com/photos/OhtREEDbxGo/download?w=560" alt="Tiger standing in a field at Ranthambore" loading="lazy" onerror="this.style.display='none'"></div><h3>Tiger</h3><p>India has more wild tigers than any other country. They need large, connected forests to hunt and raise cubs.</p><button type="button" class="ghost" onclick="goMap('tiger')">Where do tigers live?</button></div>
+        <div class="card"><div class="ph"><img src="https://unsplash.com/photos/dCnHbVhM2w8/download?w=560" alt="Young elephant walking on a forest path in Jim Corbett" loading="lazy" onerror="this.style.display='none'"></div><h3>Asian elephant</h3><p>Elephants walk long distances every day, so safe forest corridors between parks are very important.</p><button type="button" class="ghost" onclick="goMap('elephant')">Where do elephants live?</button></div>
+        <div class="card"><div class="ph"><img src="https://unsplash.com/photos/FSxtP2ppadI/download?w=560" alt="Misty field with trees at Jim Corbett National Park" loading="lazy" onerror="this.style.display='none'"></div><h3>Forest in morning mist</h3><p>Protected forests like Jim Corbett give wildlife quiet space, clean water and shelter.</p><button type="button" class="ghost" onclick="goMap('')">See protected areas</button></div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2>Quick wildlife quiz</h2>
+      <p class="intro">Five easy questions. Tap an answer to see if you are right.</p>
+      <div id="quizBox" style="margin-top:20px"></div>
+    </section>
+
+    <section id="report">
+      <h2>Record an observation</h2>
+      <p class="intro">Have you noticed litter, damaged trees or another environmental concern in a public place? You can enter a short note below. This is only a classroom demonstration.</p>
+      <div class="form-box">
+        <form id="observationForm">
+          <label>1. What did you notice? (tap one)</label>
+          <div class="chips" id="kinds">
+            <button type="button" class="chip" data-v="Waste or plastic litter">🗑️ Litter</button>
+            <button type="button" class="chip" data-v="Damaged trees">🌳 Damaged trees</button>
+            <button type="button" class="chip" data-v="Possible habitat damage">🦌 Habitat damage</button>
+            <button type="button" class="chip" data-v="Other environmental concern">📝 Other</button>
+          </div>
+          <label for="place">2. Where? (start typing)</label>
+          <input id="place" list="places" type="text" maxlength="80" placeholder="Park or area name" required>
+          <datalist id="places"></datalist>
+          <label for="details">3. Note (optional)</label>
+          <textarea id="details" maxlength="500" placeholder="Write a few words..."></textarea>
+          <button type="submit">Add observation</button>
+        </form>
+        <div class="toolbar" id="toolbar" hidden><span id="count"></span><button type="button" class="ghost" id="csv">Download CSV</button><button type="button" class="ghost" id="clear">Clear all</button></div>
+        <p id="message" role="status"></p>
+        <p class="note">Demo only: observations are saved in your own browser and are not sent to any government department or organisation. Do not enter your phone number, home address or other private details.</p>
+        <div id="observations"></div>
+      </div>
+    </section>
+
+    <section id="help">
+      <h2>Take the green pledge</h2>
+      <p class="intro">Tick the small actions you will do. Your progress is saved on this device.</p>
+      <div id="pledge"><div class="meter"><div id="meterBar"></div></div><p id="meterText" class="note"></p><label class="check"><input type="checkbox"> Use paper carefully and reuse it.</label><label class="check"><input type="checkbox"> Keep parks and natural places litter-free.</label><label class="check"><input type="checkbox"> Join a tree-planting drive by a trusted local group.</label><label class="check"><input type="checkbox"> Learn about native plants and wildlife near me.</label><label class="check"><input type="checkbox"> Share facts only from reliable sources.</label></div>
+    </section>
+  </main>
+
+  <footer>
+    Green Watch – A student project on forest and habitat protection<br>
+    Photos: Unsplash contributors, including Gautam Arora. Educational website only. It does not provide live forest alerts.
+  </footer>
+
+  <script>
+    const LOCS=[
+      {n:'Jim Corbett',st:'Uttarakhand',lat:29.53,lon:78.77,s:'good',a:'Tiger, Asian elephant, gharial',t:'Strong protection and a growing tiger population.'},
+      {n:'Ranthambore',st:'Rajasthan',lat:26.02,lon:76.5,s:'good',a:'Tiger, leopard, sloth bear',t:'Well-managed reserve with stable tiger numbers.'},
+      {n:'Kaziranga',st:'Assam',lat:26.58,lon:93.37,s:'good',a:'One-horned rhino, wild buffalo',t:'Rhino numbers have recovered, but floods and poaching need care.'},
+      {n:'Gir Forest',st:'Gujarat',lat:21.13,lon:70.8,s:'good',a:'Asiatic lion, leopard',t:'Lion population has grown; the area is now crowded.'},
+      {n:'Bandipur',st:'Karnataka',lat:11.67,lon:76.63,s:'good',a:'Tiger, elephant, gaur',t:'Part of a large connected forest landscape.'},
+      {n:'Periyar',st:'Kerala',lat:9.47,lon:77.17,s:'good',a:'Elephant, tiger, Nilgiri langur',t:'Protected hills; tourism must stay controlled.'},
+      {n:'Sundarbans',st:'West Bengal',lat:21.95,lon:89.18,s:'watch',a:'Royal Bengal tiger, estuarine crocodile',t:'Rising sea level and tiger-human conflict are concerns.'},
+      {n:'Nilgiri Hills',st:'Tamil Nadu',lat:11.4,lon:76.7,s:'watch',a:'Nilgiri tahr, elephant',t:'Forest patches are splitting because of roads and farms.'},
+      {n:'Pench–Satpura',st:'Madhya Pradesh',lat:21.7,lon:79.3,s:'watch',a:'Tiger, leopard, wild dog',t:'Healthy core, but corridors between forests are narrowing.'},
+      {n:'Similipal',st:'Odisha',lat:21.8,lon:86.3,s:'watch',a:'Tiger, elephant, melanistic tiger',t:'Forest fires and human pressure affect parts of the area.'},
+      {n:'Chilika Lake',st:'Odisha',lat:19.7,lon:85.3,s:'watch',a:'Migratory birds, Irrawaddy dolphin',t:'Improving, but pollution and silt must be watched.'},
+      {n:'Desert National Park',st:'Rajasthan',lat:26.9,lon:70.5,s:'bad',a:'Great Indian Bustard, desert fox',t:'The bustard is critically endangered; power lines are a major risk.'},
+      {n:'Hasdeo Arand',st:'Chhattisgarh',lat:22.6,lon:82.5,s:'bad',a:'Elephant, sloth bear, leopard',t:'Dense forest under pressure from mining plans.'},
+      {n:'Great Nicobar',st:'Andaman & Nicobar',lat:7.0,lon:93.8,s:'bad',a:'Leatherback turtle, Nicobar megapode',t:'Fragile island ecosystem facing large development plans.'}
+    ];
+    const COL={good:'#2e9d4f',watch:'#e0a21b',bad:'#d1432f'};
+    const LAB={good:'Healthy',watch:'Needs watching',bad:'In danger'};
+    const OUT=[[74.5,37],[77.8,35.5],[79,34.3],[78.9,32.5],[80.2,30.9],[81,30.2],[80.1,28.8],[81.9,27.8],[84.1,27.4],[86,26.6],[88.1,26.5],[88.2,27.9],[89,27.3],[91.5,27.8],[92.7,28.2],[95.2,29.2],[96.1,29],[97.3,28.2],[96,27.3],[95.2,26],[94.6,25],[94.1,23.8],[93.3,23],[92.4,24],[92,25],[90.5,25.2],[89.8,25.3],[89,26],[88.7,24.2],[88.3,22.8],[89,21.7],[87,21.5],[86.8,20.3],[85,19.3],[83,17.7],[81.3,16.3],[80.3,15.4],[80.1,13.4],[79.9,11.5],[79.3,10.3],[78.2,8.9],[77.5,8.07],[76.6,8.9],[75.8,11.3],[74.8,12.9],[74,15],[73.3,17.5],[72.8,19.1],[72.7,21],[72.2,21.3],[70.8,20.7],[69,22.3],[68.2,23.7],[69.5,23.9],[70.5,24.2],[71,24.5],[70,25.7],[70,26.8],[70.6,28],[71.9,27.9],[73,29.2],[74.3,31],[74.7,32.4],[74,34.3],[73.6,35.5]];
+    const X=lon=>((lon-67)*16.5).toFixed(1), Y=lat=>((38-lat)*16.5).toFixed(1);
+    const svg=document.getElementById('indiaMap'), list=document.getElementById('locList'), detail=document.getElementById('detail');
+    const NS='http://www.w3.org/2000/svg';
+    let filter='all', selected=null, q='';
+    const match=l=>(l.n+' '+l.st+' '+l.a).toLowerCase().includes(q);
+
+    function show(i){
+      selected=i; const l=LOCS[i];
+      detail.style.borderLeftColor=COL[l.s];
+      detail.innerHTML='';
+      const h=document.createElement('h3'); h.textContent=l.n+', '+l.st;
+      const b=document.createElement('span'); b.className='badge'; b.style.background=COL[l.s]; b.textContent=LAB[l.s];
+      const a=document.createElement('p'); a.textContent='Wildlife: '+l.a;
+      const t=document.createElement('p'); t.textContent=l.t;
+      const r=document.createElement('button'); r.type='button'; r.className='ghost'; r.textContent='Report an issue here';
+      r.addEventListener('click',()=>{document.getElementById('place').value=l.n; document.getElementById('report').scrollIntoView(); document.getElementById('place').focus({preventScroll:true});});
+      detail.append(h,b,a,t,r); draw();
+    }
+    function draw(){
+      svg.innerHTML='';
+      const land=document.createElementNS(NS,'polygon'); land.setAttribute('class','land');
+      land.setAttribute('points',OUT.map(p=>X(p[0])+','+Y(p[1])).join(' ')); svg.appendChild(land);
+      list.innerHTML='';
+      LOCS.forEach((l,i)=>{
+        if((filter!=='all'&&l.s!==filter)||!match(l)) return;
+        const c=document.createElementNS(NS,'circle');
+        c.setAttribute('cx',X(l.lon)); c.setAttribute('cy',Y(l.lat)); c.setAttribute('r',selected===i?11:8);
+        c.setAttribute('fill',COL[l.s]); c.setAttribute('class','dot'+(selected===i?' sel':''));
+        const tt=document.createElementNS(NS,'title'); tt.textContent=l.n; c.appendChild(tt);
+        c.addEventListener('click',()=>show(i)); svg.appendChild(c);
+        const btn=document.createElement('button'); btn.type='button';
+        const nm=document.createElement('span'); nm.textContent=l.n;
+        const sw=document.createElement('span'); sw.innerHTML='<i class="sw" style="background:'+COL[l.s]+'"></i>'+LAB[l.s];
+        btn.append(nm,sw); btn.addEventListener('click',()=>show(i)); list.appendChild(btn);
+      });
+      if(!list.children.length){const e=document.createElement('p'); e.className='note'; e.textContent='No areas match. Try another word.'; list.appendChild(e);}
+    }
+    document.getElementById('filters').addEventListener('click',e=>{
+      const f=e.target.dataset.f; if(!f) return; filter=f;
+      document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b===e.target));
+      draw();
+    });
+    draw();
+    const st=document.getElementById('stats');
+    [['good','Healthy'],['watch','Needs watching'],['bad','In danger']].forEach(([k,t])=>{
+      const d=document.createElement('div'); d.className='stat'; d.style.borderTopColor=COL[k];
+      d.innerHTML='<b>'+LOCS.filter(l=>l.s===k).length+'</b><span>'+t+'</span>'; st.appendChild(d);
+    });
+    document.getElementById('search').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase(); draw();});
+    const dl=document.getElementById('places');
+    LOCS.forEach(l=>{const o=document.createElement('option'); o.value=l.n; dl.appendChild(o);});
+
+    // Observation form (saved in this browser)
+    const form=document.getElementById('observationForm');
+    const observations=document.getElementById('observations');
+    const message=document.getElementById('message');
+    const toolbar=document.getElementById('toolbar');
+    let kind='', obs=[];
+    try{obs=JSON.parse(localStorage.getItem('gw_obs')||'[]');}catch(e){}
+    const save=()=>{try{localStorage.setItem('gw_obs',JSON.stringify(obs));}catch(e){}};
+    function render(){
+      observations.innerHTML='';
+      toolbar.hidden=!obs.length;
+      document.getElementById('count').textContent=obs.length+' saved observation'+(obs.length===1?'':'s');
+      obs.forEach((o,i)=>{
+        const item=document.createElement('div'); item.className='card obs'; item.style.marginTop='12px';
+        const h=document.createElement('h3'); h.textContent=o.kind+' – '+o.place; item.appendChild(h);
+        if(o.details){const d=document.createElement('p'); d.textContent=o.details; item.appendChild(d);}
+        const m=document.createElement('small'); m.textContent=o.date; item.appendChild(m); item.appendChild(document.createElement('br'));
+        const x=document.createElement('button'); x.type='button'; x.className='ghost'; x.textContent='Delete';
+        x.addEventListener('click',()=>{obs.splice(i,1); save(); render();}); item.appendChild(x);
+        observations.appendChild(item);
+      });
+    }
+    render();
+    document.getElementById('kinds').addEventListener('click',e=>{
+      const v=e.target.dataset.v; if(!v) return; kind=v;
+      document.querySelectorAll('#kinds .chip').forEach(c=>c.classList.toggle('on',c===e.target));
+    });
+    form.addEventListener('submit',function(event){
+      event.preventDefault();
+      if(!kind){message.textContent='Please tap what you noticed (step 1).'; return;}
+      obs.unshift({kind:kind,place:document.getElementById('place').value.trim(),details:document.getElementById('details').value.trim(),date:new Date().toLocaleString()});
+      save(); render();
+      message.textContent='Done! Your observation is saved below.';
+      form.reset(); kind='';
+      document.querySelectorAll('#kinds .chip').forEach(c=>c.classList.remove('on'));
+    });
+    document.getElementById('clear').addEventListener('click',()=>{if(confirm('Delete all saved observations?')){obs=[]; save(); render();}});
+    document.getElementById('csv').addEventListener('click',()=>{
+      const q2=v=>'"'+String(v).replace(/"/g,'""')+'"';
+      const rows=[['Date','Type','Place','Note']].concat(obs.map(o=>[o.date,o.kind,o.place,o.details]));
+      const blob=new Blob([rows.map(r=>r.map(q2).join(',')).join('\n')],{type:'text/csv'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='green-watch-observations.csv'; a.click();
+    });
+
+    // Pledge
+    const boxes=[...document.querySelectorAll('#pledge input')];
+    let saved=[]; try{saved=JSON.parse(localStorage.getItem('gw_pledge')||'[]');}catch(e){}
+    function meter(){
+      const n=boxes.filter(b=>b.checked).length;
+      document.getElementById('meterBar').style.width=(n/boxes.length*100)+'%';
+      document.getElementById('meterText').textContent=n===boxes.length?'Amazing! You completed the pledge. 🌿':n+' of '+boxes.length+' actions chosen';
+      try{localStorage.setItem('gw_pledge',JSON.stringify(boxes.map(b=>b.checked)));}catch(e){}
+    }
+    boxes.forEach((b,i)=>{b.checked=!!saved[i]; b.addEventListener('change',meter);});
+    meter();
+    function goMap(term){
+      document.getElementById('search').value=term; q=term.toLowerCase(); draw();
+      document.getElementById('map').scrollIntoView();
+    }
+    // Quiz
+    const QZ=[
+      {q:'Which animal is the national animal of India?',o:['Asiatic lion','Bengal tiger','Asian elephant'],a:1,e:'The Bengal tiger is India\u2019s national animal.'},
+      {q:'Kaziranga National Park is famous for which animal?',o:['One-horned rhino','Snow leopard','Camel'],a:0,e:'Kaziranga in Assam is home to most of the world\u2019s one-horned rhinos.'},
+      {q:'Where do wild Asiatic lions live in India?',o:['Sundarbans','Gir Forest, Gujarat','Corbett'],a:1,e:'Gir Forest in Gujarat is the home of the Asiatic lion.'},
+      {q:'Which bird is critically endangered in the deserts of Rajasthan?',o:['Peacock','Sparrow','Great Indian Bustard'],a:2,e:'The Great Indian Bustard is critically endangered and needs urgent protection.'},
+      {q:'What helps a forest recover best?',o:['Planting native trees','Burning dry leaves','Cutting small trees'],a:0,e:'Native trees give local animals the food and shelter they know.'}
+    ];
+    let qi=0, score=0;
+    function quiz(){
+      const box=document.getElementById('quizBox'); box.innerHTML='';
+      const c=document.createElement('div'); c.className='card'; box.appendChild(c);
+      if(qi>=QZ.length){
+        const h=document.createElement('h3'); h.textContent='You scored '+score+' out of '+QZ.length;
+        const p=document.createElement('p'); p.textContent=score>=4?'Great! You know your wildlife. 🌿':'Good try! Explore the map and play again.';
+        const b=document.createElement('button'); b.type='button'; b.textContent='Play again';
+        b.addEventListener('click',()=>{qi=0; score=0; quiz();}); c.append(h,p,b); return;
+      }
+      const Q=QZ[qi];
+      const n=document.createElement('p'); n.className='note'; n.textContent='Question '+(qi+1)+' of '+QZ.length;
+      const h=document.createElement('h3'); h.textContent=Q.q;
+      const ol=document.createElement('div'); ol.className='opts';
+      const fb=document.createElement('p'); fb.id='quizFb';
+      const nx=document.createElement('button'); nx.type='button'; nx.textContent=qi===QZ.length-1?'See score':'Next question'; nx.hidden=true;
+      nx.addEventListener('click',()=>{qi++; quiz();});
+      Q.o.forEach((t,i)=>{
+        const b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=t;
+        b.addEventListener('click',()=>{
+          [...ol.children].forEach((x,j)=>{x.disabled=true; if(j===Q.a) x.classList.add('right');});
+          if(i===Q.a){score++; fb.textContent='Correct! '+Q.e;} else {b.classList.add('wrong'); fb.textContent='Not quite. '+Q.e;}
+          nx.hidden=false;
+        });
+        ol.appendChild(b);
+      });
+      c.append(n,h,ol,fb,nx);
+    }
+    quiz();
+  </script>
+</body>
+</html>
